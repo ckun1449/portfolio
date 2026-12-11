@@ -14,3 +14,7 @@
 
 /* Published reporting and photojournalism links */
 .published-story{border-top:3px solid var(--accent)}.published-story .cardbody{display:flex;flex-direction:column;align-items:flex-start}.published-story .link{margin-top:auto;padding-top:18px}.published-story .publication-name{font-size:14px;margin-bottom:7px}.published-story h3 a:hover{text-decoration:underline}.additional-coverage{margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+
+
+/* Original sports photo collections */
+.photo-collection{margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}.photo-gallery-credit{color:var(--muted);margin:0 0 22px}.photo-masonry{columns:3;column-gap:18px}.portfolio-photo{margin:0 0 18px;display:inline-block;width:100%;break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}.portfolio-photo a{display:block;cursor:zoom-in}.portfolio-photo img{display:block;width:100%;height:auto;object-fit:contain;background:#e7ebf0}.portfolio-photo figcaption{font-size:13px;line-height:1.45;color:var(--muted);padding:10px 12px}.portfolio-photo a:focus-visible{outline-offset:-4px}@media(max-width:900px){.photo-masonry{columns:2}}@media(max-width:620px){.photo-masonry{columns:1}}

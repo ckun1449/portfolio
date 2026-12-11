@@ -163,10 +163,151 @@ const publishedCard=s=>'<article class="card published-story"><div class="cardbo
 const storyCards=filter=>stories.filter(s=>filter==='All'||s[0]===filter).map(s=>s[4]==='growing-pains.html'?card(s[1],s[2],s[3],'<img class="story-thumbnail" src="assets/growing-pains/uc-entrance.webp" alt="University of Cincinnati entrance sign, photographed by Colin Kunz" width="1167" height="777" loading="lazy" decoding="async">','<a class="link" href="'+s[4]+'">Read full story →</a>'):publishedCard(s)).join('');
 const experience=[['Cleveland.com / The Plain Dealer','Freelance high school football reporter','Game stories and player-focused reporting across Greater Cincinnati.'],['The News Record','Sports reporter','UC athletics reporting, features, game coverage and analysis.'],['WKRC Local 12','News intern · Summer 2026','TV newsroom experience, VO/VOSOT workflows and monitoring live feeds.'],['Bearcast Media','Play-by-play broadcaster','Live basketball commentary and game preparation.'],['UC Athletics / ESPN','Student production crew','Live collegiate sports production as part of student broadcast crews.']];
 const jobs=()=>experience.map(e=>'<div class="job"><div class="kicker">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>').join('');
+const sportsGalleries=[
+  [
+    "Princeton vs. Elder",
+    "High school football at Paycor Stadium",
+    [
+      [
+        "assets/photography/princeton-01.webp",
+        1440,
+        921,
+        "Princeton player and coach exchange a handshake"
+      ],
+      [
+        "assets/photography/princeton-02.webp",
+        1440,
+        969,
+        "Princeton player and coach embrace"
+      ],
+      [
+        "assets/photography/princeton-03.webp",
+        960,
+        1440,
+        "A Princeton player smiles on the field"
+      ],
+      [
+        "assets/photography/princeton-04.webp",
+        1440,
+        960,
+        "Princeton supporters cheer in the stands"
+      ],
+      [
+        "assets/photography/princeton-05.webp",
+        1440,
+        960,
+        "Princeton No. 88 raises both arms"
+      ],
+      [
+        "assets/photography/princeton-06.webp",
+        960,
+        1440,
+        "Princeton No. 75 embraces a coach"
+      ],
+      [
+        "assets/photography/princeton-07.webp",
+        1440,
+        960,
+        "Princeton players celebrate with their trophy"
+      ],
+      [
+        "assets/photography/princeton-08.webp",
+        1440,
+        960,
+        "Princeton team poses with the trophy"
+      ],
+      [
+        "assets/photography/princeton-09.webp",
+        960,
+        1440,
+        "Princeton coach watches from the field"
+      ],
+      [
+        "assets/photography/princeton-10.webp",
+        960,
+        1440,
+        "Close-up of a Princeton player"
+      ],
+      [
+        "assets/photography/princeton-11.webp",
+        1440,
+        960,
+        "Elder supporters cheer in the stands"
+      ],
+      [
+        "assets/photography/princeton-12.webp",
+        1440,
+        960,
+        "A Princeton player gestures toward the camera"
+      ],
+      [
+        "assets/photography/princeton-13.webp",
+        1440,
+        960,
+        "Princeton coach raises both arms"
+      ]
+    ]
+  ],
+  [
+    "Elder vs. La Salle",
+    "High school football",
+    [
+      [
+        "assets/photography/elder-01.webp",
+        1440,
+        919,
+        "Elder coach on the field"
+      ],
+      [
+        "assets/photography/elder-02.webp",
+        960,
+        1440,
+        "Elder No. 10 holds the football"
+      ],
+      [
+        "assets/photography/elder-03.webp",
+        1440,
+        960,
+        "Elder Nos. 4 and 10 on the field"
+      ],
+      [
+        "assets/photography/elder-04.webp",
+        1440,
+        960,
+        "Elder players walk alongside an official"
+      ],
+      [
+        "assets/photography/elder-05.webp",
+        1440,
+        960,
+        "Elder and La Salle players exchange handshakes"
+      ],
+      [
+        "assets/photography/elder-06.webp",
+        1440,
+        960,
+        "Elder No. 10 prepares to pass"
+      ],
+      [
+        "assets/photography/elder-07.webp",
+        1440,
+        960,
+        "Elder No. 10 winds up for a pass"
+      ],
+      [
+        "assets/photography/elder-08.webp",
+        1440,
+        960,
+        "Elder No. 10 delivers a pass"
+      ]
+    ]
+  ]
+];
+const sportsGalleryCards=()=>sportsGalleries.map(([title,subtitle,photos])=>'<section class="photo-collection"><div class="kicker">Sports photography · '+photos.length+' photographs</div><h2>'+title+'</h2><p class="photo-gallery-credit">'+subtitle+' · Photos by Colin Kunz</p><div class="photo-masonry">'+photos.map(([src,w,h,alt])=>'<figure class="portfolio-photo"><a href="'+src+'" target="_blank" rel="noopener" aria-label="View larger: '+alt+'"><img src="'+src+'" width="'+w+'" height="'+h+'" alt="'+alt+'" loading="lazy" decoding="async"></a><figcaption>'+alt+'</figcaption></figure>').join('')+'</div></section>').join('');
 const content={
-home:()=>'<div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Multimedia journalist</div><h1>Beyond the<br>scoreboard.</h1><p class="lead">I’m Colin Kunz, a Cincinnati-based journalist covering sports, campus news and the stories behind them.</p><div class="actions"><a class="btn" href="#reporting">Explore my work</a><a class="btn alt" href="#resume">View résumé</a></div></div><div class="portrait"><img src="assets/colin-kunz-headshot.webp" alt="Portrait of Colin Kunz" width="900" height="963" decoding="async"></div></div></div><div class="credentials"><div class="wrap cred"><span class="eyebrow">Experience</span><span>Cleveland.com</span><span>LOCAL 12</span><span>The News Record</span><span>Bearcast Media</span><span>ESPN production</span></div></div>'+section('<div class="eyebrow">Selected work</div><h2>Reporting. Photography.</h2><p class="lead">Sports coverage, enterprise journalism and editorial photography.</p><div class="split" style="margin-top:28px">'+card('01 / Reporting','Stories that matter','From high school football to college athletics and enterprise reporting.','<span><span class="symbol">▤</span>Reporting samples</span>',link('reporting','View reporting'))+card('02 / Photography','Through the lens','Published photojournalism and editorial photography.','<span><span class="symbol">▧</span>Photography samples</span>',link('photography','View photography'))+'</div>')+section('<div class="split"><div><div class="eyebrow">About me</div><h2>Curiosity, accuracy and a love of live sports.</h2></div><div><p>I study journalism at the University of Cincinnati with a minor in media production. My work spans digital reporting, live commentary and television production.</p>'+link('about','More about me')+'</div></div>'),
+home:()=>'<div class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Multimedia journalist</div><h1>Beyond the<br>scoreboard.</h1><p class="lead">I’m Colin Kunz, a Cincinnati-based journalist covering sports, campus news and the stories behind them.</p><div class="actions"><a class="btn" href="#reporting">Explore my work</a><a class="btn alt" href="#resume">View résumé</a></div></div><div class="portrait"><img src="assets/colin-kunz-headshot.webp" alt="Portrait of Colin Kunz" width="900" height="963" decoding="async"></div></div></div><div class="credentials"><div class="wrap cred"><span class="eyebrow">Experience</span><span>Cleveland.com</span><span>LOCAL 12</span><span>The News Record</span><span>Bearcast Media</span><span>ESPN production</span></div></div>'+section('<div class="eyebrow">Selected work</div><h2>Reporting. Photography.</h2><p class="lead">Sports coverage, enterprise journalism and editorial photography.</p><div class="split" style="margin-top:28px">'+card('01 / Reporting','Stories that matter','From high school football to college athletics and enterprise reporting.','<span><span class="symbol">▤</span>Reporting samples</span>',link('reporting','View reporting'))+card('02 / Photography','Through the lens','Published photojournalism and editorial photography.','<img class="story-thumbnail" src="assets/photography/princeton-08.webp" alt="Princeton football team celebrating with a trophy" width="1440" height="960" loading="lazy" decoding="async">',link('photography','View photography'))+'</div>')+section('<div class="split"><div><div class="eyebrow">About me</div><h2>Curiosity, accuracy and a love of live sports.</h2></div><div><p>I study journalism at the University of Cincinnati with a minor in media production. My work spans digital reporting, live commentary and television production.</p>'+link('about','More about me')+'</div></div>'),
 reporting:()=>head('Portfolio / Reporting','Selected reporting','Sports coverage, features and enterprise journalism.')+section('<div class="filters" aria-label="Filter stories">'+['All','Football','Basketball','Columns','Features','Enterprise'].map((f,i)=>'<button class="filter '+(!i?'selected':'')+'" data-filter="'+f+'" aria-pressed="'+(!i)+'">'+f+'</button>').join('')+'</div><div class="grid" id="stories">'+storyCards('All')+'</div><div class="additional-coverage"><div class="eyebrow">Additional coverage</div><p class="lead">Other reporting topics; article links to be added.</p><div class="grid">'+additionalCoverage.map(s=>'<article class="card"><div class="cardbody"><div class="kicker">'+s[1]+'</div><h3>'+s[2]+'</h3><p>'+s[3]+'</p></div></article>').join('')+'</div></div>'),
-photography:()=>head('Portfolio / Photography','Through the lens.','Sports and editorial photography collection.')+section('<div class="eyebrow">Published photojournalism</div><div class="grid"><article class="card published-story"><div class="cardbody"><div class="kicker">The News Record · Photo gallery</div><h3><a href="'+photoGallery[4]+'" target="_blank" rel="noopener noreferrer">'+photoGallery[2]+'</a></h3><p>Coverage of the memorial stair run at Nippert Stadium.</p>'+storyAction(photoGallery,'View published gallery →')+'</div></article></div><h2 style="margin-top:44px">Additional photography</h2><div class="note">Gallery placeholders — no stock or generated images are represented as my photography.</div><div class="grid">'+['Football action','Basketball action','Sideline moments','Athlete portraits','Campus & editorial','Game-day atmosphere'].map(t=>card('Gallery',t,'Original photograph and caption to be added.','<span><span class="symbol">▧</span>Photo placeholder</span>',pending('Image'))).join('')+'</div>'),
+photography:()=>head('Portfolio / Photography','Through the lens.','Sports and editorial photography by Colin Kunz.')+section('<p class="lead">Select any photograph to view it larger.</p>'+sportsGalleryCards()+'<section class="photo-collection"><div class="eyebrow">Published photojournalism</div><div class="grid"><article class="card published-story"><div class="cardbody"><div class="kicker">The News Record · Photo gallery</div><h3><a href="'+photoGallery[4]+'" target="_blank" rel="noopener noreferrer">'+photoGallery[2]+'</a></h3><p>Coverage of the memorial stair run at Nippert Stadium.</p>'+storyAction(photoGallery,'View published gallery →')+'</div></article></div></section>'),
 about:()=>head('About','Meet Colin Kunz.','Cincinnati-based multimedia journalist and broadcaster.')+section('<div class="split"><div><div class="portrait"><img src="assets/colin-kunz-headshot.webp" alt="Portrait of Colin Kunz" width="900" height="963" decoding="async"></div></div><div><h2>Journalism across platforms.</h2><p>I’m a journalism student at the University of Cincinnati, minoring in media production. I’m interested in sports journalism, live broadcasting and the craft of multimedia storytelling.</p><p>My experience spans professional high school football reporting, college athletics coverage, television news, live play-by-play and sports production. I aim to bring accuracy, curiosity and energy to every assignment.</p><div class="actions"><a class="btn" href="#resume">View résumé</a><a class="btn alt" href="#contact">Contact me</a></div></div></div><h2 style="margin-top:55px">Experience</h2>'+jobs()),
 resume:()=>head('Professional background','Résumé','Experience, education and core media skills.')+section('<div class="resume"><div class="eyebrow">Résumé draft</div><h2 style="font-size:36px;margin-top:10px">Colin Kunz</h2><p>Cincinnati, Ohio · Multimedia journalist & broadcaster</p><div class="actions"><button class="btn" onclick="window.print()">Print / save as PDF</button></div><div class="note">Working résumé draft based on known experience. Confirm dates and contact information before submitting.</div><h2>Professional experience</h2>'+jobs()+'<h2>Education</h2><strong>University of Cincinnati</strong><p>Journalism major · Media Production minor</p><h2>Skills</h2><p>Sports reporting · Interviewing · Feature writing · Play-by-play · Live production · Television news workflows · Sports photography</p></div>'),
 contact:()=>head('Contact','Let’s talk.','For reporting, photography opportunities and professional inquiries.')+section('<div class="split"><div><h2>Get in touch.</h2><p class="lead">Based in Cincinnati, Ohio.</p><p>Reach me through X while my professional email and LinkedIn details are being added.</p><a class="btn" style="margin-top:24px" href="https://x.com/k_colin2" target="_blank" rel="noopener">Visit X profile</a></div><div class="panel"><div class="contactline"><div><strong>Email</strong><small>Professional email to be supplied</small></div>'+pending('Email')+'</div><div class="contactline"><div><strong>LinkedIn</strong><small>Profile URL to be supplied</small></div>'+pending('Profile')+'</div><div class="contactline"><div><strong>X / Twitter</strong><small>@k_colin2</small></div><a class="link" href="https://x.com/k_colin2" target="_blank" rel="noopener">View profile</a></div></div></div>')
