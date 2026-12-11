@@ -10,3 +10,7 @@
 
 /* Professional portrait */
 .portrait{aspect-ratio:900/963;overflow:hidden;background:#202e3b;border-radius:5px;width:100%;max-width:480px;margin-inline:auto}.portrait:before{content:none}.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}.hero .portrait{max-width:none}@media(max-width:620px){.hero .portrait,.portrait{aspect-ratio:900/963;max-width:400px}}
+
+
+/* Published reporting and photojournalism links */
+.published-story{border-top:3px solid var(--accent)}.published-story .cardbody{display:flex;flex-direction:column;align-items:flex-start}.published-story .link{margin-top:auto;padding-top:18px}.published-story .publication-name{font-size:14px;margin-bottom:7px}.published-story h3 a:hover{text-decoration:underline}.additional-coverage{margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
