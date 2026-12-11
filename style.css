@@ -3,3 +3,6 @@
 /* Featured enterprise-reporting story */
 .feature-visual{height:100%;width:100%;background:linear-gradient(145deg,#101923,#29384a);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:22px;gap:10px;overflow:hidden}
 .feature-visual-label{font-size:10px;letter-spacing:.18em;color:#ffb7c0;font-weight:800}.feature-visual strong{font-size:clamp(32px,3vw,52px);letter-spacing:-.075em;line-height:.94}.feature-visual small{font-size:11px;color:#cbd2dc}
+
+/* Reporting story image */
+.visual:has(.story-thumbnail){padding:0;overflow:hidden;position:relative}.story-thumbnail{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
